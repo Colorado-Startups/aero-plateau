@@ -139,8 +139,8 @@ describe.skipIf(!ready)("DOM gates on built pages", () => {
   it("renders dynamic cs-regions.json counts, rank, and verified anchors on /", () => {
     const homeHtml = pages.find((p) => p.route === "/")?.html ?? "";
     expect(homeHtml).toContain("Rank #4 of 6");
-    expect(homeHtml).toContain("99 sq mi");
-    expect(homeHtml).toContain("1.04x Silicon Valley");
+    expect(homeHtml).toContain("96 sq mi");
+    expect(homeHtml).toContain("1.01x Silicon Valley");
     expect(homeHtml).toContain("Centennial, Lone Tree, Greenwood Village");
     expect(homeHtml).toContain("Denver International Airport (DIA)");
     expect(homeHtml).toContain("Colorado Air and Space Port");
