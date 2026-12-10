@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/Colorado-Startups/aero-plateau/discussions
+    about: Questions and early ideas go to Discussions, not issues.
+  - name: Report a vulnerability
+    url: https://github.com/Colorado-Startups/aero-plateau/security/advisories/new
+    about: Report security issues privately, never in a public issue.

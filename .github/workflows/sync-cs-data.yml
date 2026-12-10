@@ -1,0 +1,73 @@
+name: sync-cs-data
+
+# Daily sync of Colorado Startups region metadata from coloradostartups.org into data/cs-regions.json.
+# Opens a signed-off pull request when the upstream JSON changes.
+on:
+  schedule:
+    - cron: "27 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-cs-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch regions.json
+        id: fetch
+        run: |
+          mkdir -p data
+          tmp="$(mktemp)"
+          curl -fsSL "https://coloradostartups.org/data/regions.json" -o "$tmp"
+          python3 -I - "$tmp" "data/cs-regions.json" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          pathlib.Path(sys.argv[2]).write_text(
+              json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          PY
+          rm -f "$tmp"
+          if [ -n "$(git status --porcelain -- data/cs-regions.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update pull request
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          git fetch origin chore/sync-cs-data 2>/dev/null || true
+          git checkout -B chore/sync-cs-data
+          git add data/cs-regions.json
+          git commit -s -m "chore(data): sync cs-regions.json from coloradostartups.org"
+          git push --force-with-lease origin chore/sync-cs-data
+          existing="$(gh pr list --head chore/sync-cs-data --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh pr create \
+              --base main \
+              --head chore/sync-cs-data \
+              --title "chore(data): sync cs-regions.json from coloradostartups.org" \
+              --body "Automated daily sync of \`data/cs-regions.json\` from \`https://coloradostartups.org/data/regions.json\`."
+          fi

@@ -1,0 +1,34 @@
+name: Claim correction
+description: A regional fact, figure, or boundary note is wrong, out of date, or now verifiable.
+title: "[claim] "
+labels: ["claims", "diligence"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when a regional fact, footprint figure, or source on `aeroplateau.co`
+        or in this repository should be updated or verified.
+  - type: input
+    id: location
+    attributes:
+      label: Page or file
+      description: Where the claim appears, for example README.md or https://aeroplateau.co/.
+      placeholder: README.md
+    validations: { required: true }
+  - type: dropdown
+    id: new-status
+    attributes:
+      label: Proposed new status
+      options: [verified, corrected, unverifiable]
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The public source URL and read date, with enough detail that a reader can follow it.
+    validations: { required: true }
+  - type: textarea
+    id: correction
+    attributes:
+      label: Corrected value, if the claim was wrong

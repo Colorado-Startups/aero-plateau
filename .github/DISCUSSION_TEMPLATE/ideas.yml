@@ -1,0 +1,34 @@
+title: "Idea: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One idea per discussion. A maintainer turns an accepted idea into an issue on Board #25.
+
+        Regional facts need a public `https` source and read date before they are published.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would change in the regional coverage, site, `/mcp`, map, or tooling?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it makes Aero Plateau better
+      description: Who it helps, or which gap or weakness it addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links or citations for any fact the idea depends on. Leave blank if there are none yet.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched Discussions and issues for this idea.
+          required: true
