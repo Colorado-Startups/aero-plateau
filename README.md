@@ -12,7 +12,7 @@ The Colorado Startups region spanning DIA and Colorado Air and Space Port throug
 | MCP endpoint | [aeroplateau.co/mcp](https://aeroplateau.co/mcp) |
 | Project board | [Board #25](https://github.com/orgs/Colorado-Startups/projects/25) |
 | Regional hub | [coloradostartups.org/regions/aero-plateau/](https://coloradostartups.org/regions/aero-plateau/) |
-| Footprint | 92 sq mi / 0.97x Silicon Valley |
+| Footprint | 99 sq mi / 1.04x Silicon Valley |
 | License | [CC0-1.0](LICENSE) |
 
 ```mermaid

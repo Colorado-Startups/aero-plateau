@@ -21,25 +21,22 @@
       "startups": 85
     },
     "geography": {
-      "areaSqMi": 75,
+      "areaSqMi": 99,
       "roads": [
         "CO-93 and Broadway",
-        "Pearl St and Pearl Pkwy",
-        "Foothills Pkwy",
-        "US-36",
+        "Pearl St",
+        "28th St and US-36",
         "McCaslin Blvd and Indiana St",
-        "W 64th Ave and Ward Rd",
+        "W 64th Ave",
+        "McIntyre St",
+        "CO-58",
         "I-70",
-        "I-25",
-        "Park Ave West",
+        "Brighton Blvd",
         "Broadway",
-        "W Colfax Ave",
-        "Wadsworth Blvd",
-        "W 44th Ave",
-        "10th St and Washington Ave"
+        "6th Ave and US-6"
       ],
-      "spanMi": 24.6,
-      "vsSiliconValley": 0.79
+      "spanMi": 25.4,
+      "vsSiliconValley": 1.04
     },
     "id": "photon-mountain",
     "mcpUrl": "https://photonmountain.co/mcp",
@@ -547,7 +544,7 @@
       "startups": 0
     },
     "geography": {
-      "areaSqMi": 82,
+      "areaSqMi": 89,
       "roads": [
         "E 56th Ave",
         "Chambers Rd",
@@ -556,10 +553,11 @@
         "Belleview Ave",
         "Santa Fe Dr",
         "Alameda Ave",
-        "Colorado Blvd"
+        "University Blvd and York St",
+        "Vasquez Blvd"
       ],
       "spanMi": 16.1,
-      "vsSiliconValley": 0.86
+      "vsSiliconValley": 0.94
     },
     "id": "genome-basin",
     "mcpUrl": "https://genomebasin.co/mcp",
@@ -599,32 +597,23 @@
       "startups": 6
     },
     "geography": {
-      "areaSqMi": 92,
+      "areaSqMi": 99,
       "roads": [
-        "S Buckley Rd",
-        "E Hampden Ave",
-        "S Tower Rd",
-        "E Mississippi Ave",
         "S Buckley Rd and Airport Blvd",
         "Peña Blvd",
-        "E 71st Ave and Jackson Gap Rd",
-        "Valley Head St",
-        "E 70th Ave and E 72nd Ave",
+        "E 72nd Ave and Jackson Gap Rd",
         "Imboden Rd",
         "E 56th Ave",
         "Quail Run Rd",
         "E 48th Ave",
         "Hudson Rd",
         "E 56th Ave",
-        "Picadilly Rd",
-        "S Gun Club Rd",
-        "E Quincy Ave",
         "E-470",
         "I-25",
         "Arapahoe Rd"
       ],
       "spanMi": 24.1,
-      "vsSiliconValley": 0.97
+      "vsSiliconValley": 1.04
     },
     "id": "aero-plateau",
     "mcpUrl": "https://aeroplateau.co/mcp",
@@ -674,23 +663,21 @@
       "startups": 2
     },
     "geography": {
-      "areaSqMi": 97,
+      "areaSqMi": 82,
       "roads": [
         "Florida Rd",
         "CR 234",
         "US-160",
         "CR 516",
         "CO-172",
-        "CR 314 and CR 311",
-        "Anna Rd and Rattle Snake Dr",
-        "CR 309A and CR 307",
+        "Airport Rd and CR 309A",
+        "CR 307",
         "CR 306 and CR 305",
         "CR 302",
-        "US-550",
         "US-550 and Camino del Rio"
       ],
       "spanMi": 17.3,
-      "vsSiliconValley": 1.02
+      "vsSiliconValley": 0.86
     },
     "id": "therma-mesa",
     "mcpUrl": "https://thermamesa.co/mcp",

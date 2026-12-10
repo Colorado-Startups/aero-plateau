@@ -4,7 +4,7 @@ Instructions for every coding agent in this repo. OpenCode reads this file, and 
 
 | Topic | Rule |
 | --- | --- |
-| What this repo is | Aero Plateau (`aeroplateau.co`), the Colorado Startups region from DIA and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport (92 sq mi / 0.97x Silicon Valley) |
+| What this repo is | Aero Plateau (`aeroplateau.co`), the Colorado Startups region from DIA and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport (99 sq mi / 1.04x Silicon Valley) |
 | Core and nearby cities | Core: Centennial, Lone Tree, Greenwood Village. Nearby: Watkins, Parker, Englewood, Littleton, Highlands Ranch, Castle Rock |
 | Next work | [Board #25](https://github.com/orgs/Colorado-Startups/projects/25). Track work with `Refs #N` until the wave completes |
 | Design system | Light-only Prism palette: `#FD7276` (Red Rocks) accent on `#001970` (navy) floor |
