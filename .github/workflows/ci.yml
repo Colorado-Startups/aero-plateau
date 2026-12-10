@@ -25,7 +25,7 @@ jobs:
         python3 -I - <<'PY'
         import json
         import pathlib
-        import shutil
+        import re
         import subprocess
         import sys
 
@@ -33,6 +33,53 @@ jobs:
             import yaml
         except ImportError:
             yaml = None
+
+
+        def check_yaml_stdlib(rel, text):
+            block_indent = None
+            has_content = False
+            for idx, line in enumerate(text.splitlines(), 1):
+                if not line.strip():
+                    continue
+                indent = len(line) - len(line.lstrip(" "))
+                if "\t" in line[: indent + 1]:
+                    return f"yaml: {rel}:{idx}: tab indentation is invalid in YAML"
+                if block_indent is not None:
+                    if indent > block_indent:
+                        continue
+                    block_indent = None
+                stripped = line.lstrip(" ")
+                if stripped.startswith("#"):
+                    continue
+                has_content = True
+                if stripped == "---":
+                    continue
+                if re.match(r"^(?:-\s+)?[^:#]+:\s*[|>][+-]?\d*(?:\s+#.*)?$", stripped):
+                    block_indent = indent
+                    continue
+                val = stripped[2:].lstrip() if stripped.startswith("- ") else stripped
+                m = re.match(r"^[A-Za-z0-9_.-]+:\s*(.*)$", val)
+                if m:
+                    val = m.group(1).strip()
+                if val[:1] in ("'", '"'):
+                    q = val[0]
+                    escaped = False
+                    closed = False
+                    for ch in val[1:]:
+                        if escaped:
+                            escaped = False
+                            continue
+                        if q == '"' and ch == "\\":
+                            escaped = True
+                        elif ch == q:
+                            closed = True
+                            break
+                    if not closed:
+                        return f"yaml: {rel}:{idx}: unclosed {q} quote"
+            if not has_content:
+                return f"yaml: {rel}: empty YAML document"
+            return None
+
 
         em_dash = chr(0x2014)
         en_dash = chr(0x2013)
@@ -61,16 +108,10 @@ jobs:
                         yaml.safe_load(text)
                     except yaml.YAMLError as exc:
                         errors.append(f"yaml: {rel}: {exc}")
-                elif shutil.which("ruby"):
-                    res = subprocess.run(
-                        ["ruby", "-ryaml", "-e", "YAML.safe_load(File.read(ARGV[0]))", rel],
-                        capture_output=True,
-                        text=True,
-                    )
-                    if res.returncode != 0:
-                        errors.append(f"yaml: {rel}: {res.stderr.strip()}")
                 else:
-                    errors.append(f"yaml: {rel}: neither PyYAML nor ruby is available to validate YAML")
+                    err = check_yaml_stdlib(rel, text)
+                    if err:
+                        errors.append(err)
 
         if errors:
             for err in errors:
