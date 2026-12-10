@@ -20,6 +20,7 @@ jobs:
     with:
       paths: |
         **/*.md
+        **/*.json
         .github/**
       short: |
         python3 -I - <<'PY'
