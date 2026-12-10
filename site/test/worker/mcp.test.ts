@@ -73,7 +73,11 @@ describe("Aero Plateau /mcp Worker", () => {
     );
     expect(listRes.status).toBe(200);
     const listBody = await rpcJson(listRes);
-    const tools = listBody.result.tools as Array<{ name: string; annotations: { readOnlyHint: boolean } }>;
+    const tools = listBody.result.tools as Array<{
+      name: string;
+      inputSchema: { dependentRequired?: Record<string, string[]> };
+      annotations: { readOnlyHint: boolean };
+    }>;
     expect(tools.map((t) => t.name).sort()).toEqual([
       "check_corridor_boundary",
       "corridor_cities",
@@ -89,6 +93,11 @@ describe("Aero Plateau /mcp Worker", () => {
     for (const tool of tools) {
       expect(tool.annotations.readOnlyHint).toBe(true);
     }
+    const boundaryTool = tools.find((t) => t.name === "check_corridor_boundary");
+    expect(boundaryTool?.inputSchema.dependentRequired).toEqual({
+      lat: ["lon"],
+      lon: ["lat"],
+    });
   });
 
   it("executes all 10 tools against built /data/*.json", async () => {

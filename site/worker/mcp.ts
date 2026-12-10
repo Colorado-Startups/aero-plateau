@@ -283,6 +283,7 @@ export function buildServer(data: OpenData): McpServer {
           lat: z.number().min(-90).max(90).optional(),
           lon: z.number().min(-180).max(180).optional(),
         })
+        .meta({ dependentRequired: { lat: ["lon"], lon: ["lat"] } })
         .refine((v) => (v.lat === undefined) === (v.lon === undefined), {
           message: "Provide both lat and lon together.",
         }),
