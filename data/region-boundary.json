@@ -408,32 +408,8 @@
           39.79813
         ],
         [
-          -104.62154,
-          39.79775
-        ],
-        [
-          -104.62162,
-          39.78266
-        ],
-        [
-          -104.61759,
-          39.78316
-        ],
-        [
-          -104.60284,
-          39.78319
-        ],
-        [
-          -104.5834,
-          39.78309
-        ],
-        [
-          -104.56453,
-          39.78277
-        ],
-        [
-          -104.56459,
-          39.79729
+          -104.61049,
+          39.79763
         ],
         [
           -104.5834,
@@ -726,7 +702,7 @@
       ]
     ]
   },
-  "method": "the loop its 12 named roads close, traced along US Census road lines",
+  "method": "the loop its 8 named roads close, traced along US Census road lines",
   "note": "A proposal, not a legal line.",
   "sourceUrl": "https://coloradostartups.org/data/regions.json"
 }
