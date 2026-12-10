@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.Colorado-Startups/aero-plateau",
+  "title": "Aero Plateau",
+  "description": "Read-only MCP server for Colorado's High Plains aviation and aerospace corridor (aeroplateau.co).",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aeroplateau.co/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "documentationUrl": "https://aeroplateau.co/ai/"
+}

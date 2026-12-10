@@ -1,0 +1,162 @@
+---
+import Base from "../layouts/Base.astro";
+import CorridorMapSvg from "../components/CorridorMapSvg.astro";
+import { loadAeroPlateauRegion, loadAnchorsFile, loadOrgsFile, loadRegions } from "../lib/data";
+
+const region = loadAeroPlateauRegion();
+const allRegions = [...loadRegions()].sort((a, b) => a.activity.rank - b.activity.rank);
+const anchors = loadAnchorsFile().anchors;
+const { orgs, events } = loadOrgsFile();
+const rankBadge = `#${region.activity.rank} of ${region.activity.totalRegions}`;
+---
+<Base
+  title="Aero Plateau | Colorado High Plains Aviation and Aerospace Corridor"
+  description={region.summary}
+>
+  <section class="navy-band">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="badge">Rank {rankBadge} · {region.geography.areaSqMi} sq mi</p>
+        <h1>Aero Plateau</h1>
+        <p>
+          Colorado's High Plains aviation and aerospace corridor from DIA and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport.
+        </p>
+        <div class="btn-row">
+          <a class="button" href="/map/">Explore corridor map</a>
+          <a class="button button--ghost" href="/directory/">Browse directory</a>
+        </div>
+        <p class="card-meta" style="color: #D6DAE8; margin-top: 16px;">
+          Core cities: {region.cities.join(", ")}. Nearby: {region.nearby.slice(0, 5).join(", ")}.
+        </p>
+      </div>
+      <figure class="hero-card" style="margin: 0;">
+        <img
+          src="/art/aero-plateau-hero.jpg"
+          width="1440"
+          height="720"
+          alt="Red rock fins of Roxborough State Park at the southern edge of Aero Plateau with pegasi and Valkyries artwork"
+        />
+        <figcaption>
+          Aero Plateau regional emblem. Art edited from Roxborough State Park photo by Thomas Shahan (CC BY 2.0).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="scoreboard-title">
+    <div class="wrap">
+      <h2 id="scoreboard-title">Ecosystem scoreboard</h2>
+      <p>
+        Synced from <a href="/data/cs-regions.json">Colorado Startups open data</a> ({region.activity.asOf}): {region.activity.formula}.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-value">{region.counts.startups}</span>
+          <span class="kpi-label">Startups</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">{region.counts.investors}</span>
+          <span class="kpi-label">Investors</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">{region.counts.events}</span>
+          <span class="kpi-label">Upcoming Events</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">{region.counts.resources}</span>
+          <span class="kpi-label">Non-Investor Resources</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">{rankBadge}</span>
+          <span class="kpi-label">Activity Rank (Score {region.activity.score})</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="anchors-title">
+    <div class="wrap">
+      <h2 id="anchors-title">Corridor anchors and aerospace builders</h2>
+      <p>
+        Verified aviation hubs, spaceports, defense installations, and aerospace companies across Centennial, Aurora, Watkins, Lone Tree, Littleton, and Greenwood Village.
+      </p>
+      <ul class="card-grid">
+        {anchors.slice(0, 6).map((anchor) => (
+          <li class="card">
+            <span class="tag">{anchor.city}</span>
+            <h3><a href={anchor.sources[0].url}>{anchor.name}</a></h3>
+            <p>{anchor.summary}</p>
+            <p class="card-meta">{anchor.corridorRole}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="btn-row">
+        <a class="button" href="/directory/">See all {anchors.length} anchors, {orgs.length} listings, and {events.length} events</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--surface" aria-labelledby="corridor-map-heading">
+    <div class="wrap">
+      <h2 id="corridor-map-heading">High Plains corridor loop</h2>
+      <p>
+        {region.geography.areaSqMi} sq mi ({region.geography.spanMi} mi span, {region.geography.vsSiliconValley}x Silicon Valley) bounded by {region.geography.roads.join(", ")}.
+      </p>
+      <CorridorMapSvg />
+      <div class="btn-row">
+        <a class="button" href="/map/">Open full map and boundary table</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ranking-title">
+    <div class="wrap">
+      <h2 id="ranking-title">All six Colorado Startups regions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Region</th>
+              <th>Core cities</th>
+              <th>Startups</th>
+              <th>Investors</th>
+              <th>Events</th>
+              <th>Resources</th>
+              <th>Score</th>
+              <th>Area (sq mi)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allRegions.map((r) => (
+              <tr style={r.id === "aero-plateau" ? "background: var(--cs-region-ground); font-weight: 700;" : undefined}>
+                <td>#{r.activity.rank}</td>
+                <td>{r.name}</td>
+                <td>{r.cities.join(", ")}</td>
+                <td>{r.counts.startups}</td>
+                <td>{r.counts.investors}</td>
+                <td>{r.counts.events}</td>
+                <td>{r.counts.resources}</td>
+                <td>{r.activity.score}</td>
+                <td>{r.geography.areaSqMi}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="ai-open-title">
+    <div class="wrap">
+      <h2 id="ai-open-title">Open data and keyless MCP</h2>
+      <p>
+        Every count, anchor, and coordinate is published as JSON under <a href="/sources/">Sources and open data</a> and served live over our 10-tool read-only MCP endpoint at <a href="/ai/">/mcp</a>.
+      </p>
+      <div class="btn-row">
+        <a class="button" href="/ai/">Connect your AI</a>
+        <a class="button button--secondary" href="/data/index.json">Inspect /data/index.json</a>
+      </div>
+    </div>
+  </section>
+</Base>

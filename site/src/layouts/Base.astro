@@ -1,0 +1,33 @@
+---
+import "../styles/site.css";
+import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import HeadMeta from "../components/HeadMeta.astro";
+import Header from "../components/Header.astro";
+import { siteJsonLd, type JsonLdNode } from "../lib/jsonld";
+
+interface Props {
+  title: string;
+  description: string;
+  jsonld?: JsonLdNode[];
+}
+
+const { title, description, jsonld = [] } = Astro.props;
+const allJsonLd = [...siteJsonLd(), ...jsonld];
+---
+<!doctype html>
+<html lang="en" data-region="aero-plateau">
+  <head>
+    <HeadMeta title={title} description={description} jsonld={allJsonLd} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

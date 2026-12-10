@@ -1,0 +1,68 @@
+---
+import { loadAeroPlateauRegion, loadAnchorsFile, loadBoundary } from "../lib/data";
+import { createCorridorProjection, plotCities, polygonPath } from "../lib/map";
+
+const region = loadAeroPlateauRegion();
+const anchors = loadAnchorsFile().anchors.filter((a) => a.kind !== "front-range-peer");
+const boundary = loadBoundary();
+const proj = createCorridorProjection(boundary, anchors, 880, 520, 48);
+const loopPath = polygonPath(boundary, proj);
+const cities = plotCities(boundary.cityPoints, proj);
+const towns = plotCities(boundary.townPoints, proj);
+const plottedAnchors = anchors.map((a) => ({
+  ...a,
+  ...proj.project(a.location.lon, a.location.lat),
+}));
+---
+<figure class="map-frame">
+  <svg
+    viewBox={`0 0 ${proj.width} ${proj.height}`}
+    role="img"
+    aria-labelledby="corridor-map-title corridor-map-desc"
+  >
+    <title id="corridor-map-title">Aero Plateau aerospace and aviation corridor map</title>
+    <desc id="corridor-map-desc">
+      Boundary loop of {region.geography.areaSqMi} square miles across {region.cities.join(", ")}, with DIA, Colorado Air and Space Port, Buckley Space Force Base, Centennial Airport, Boom Supersonic, ULA, Bye Aerospace, and True Anomaly.
+    </desc>
+    <rect x="0" y="0" width={proj.width} height={proj.height} rx="8" fill="#001252" />
+    <path
+      d={loopPath}
+      fill="#FD7276"
+      fill-opacity="0.18"
+      stroke="#FD7276"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    {towns.map((t) => (
+      <g>
+        <circle cx={t.x} cy={t.y} r="3.5" fill="#AAB6E6" />
+        <text x={t.x + 7} y={t.y + 4} fill="#D6DAE8" font-size="11" font-family="sans-serif">{t.name}</text>
+      </g>
+    ))}
+    {cities.map((c) => (
+      <g>
+        <circle cx={c.x} cy={c.y} r="5.5" fill="#FFFFFF" stroke="#001970" stroke-width="2" />
+        <text x={c.x + 8} y={c.y + 4} fill="#FFFFFF" font-size="13" font-weight="700" font-family="sans-serif">{c.name}</text>
+      </g>
+    ))}
+    {plottedAnchors.map((a, idx) => (
+      <g>
+        <circle cx={a.x} cy={a.y} r="6.5" fill="#FD7276" stroke="#FFFFFF" stroke-width="2" />
+        <text
+          x={a.x + (idx % 2 === 0 ? 10 : -10)}
+          y={a.y + (idx % 3 === 0 ? -10 : 14)}
+          text-anchor={idx % 2 === 0 ? "start" : "end"}
+          fill="#FEEFEF"
+          font-size="12"
+          font-weight="700"
+          font-family="sans-serif"
+        >
+          {a.name.replace(/ \(.*\)$/, "")}
+        </text>
+      </g>
+    ))}
+  </svg>
+  <figcaption style="margin-top: 12px; font-size: 0.9375rem;">
+    Corridor boundary ({region.geography.areaSqMi} sq mi, {region.geography.spanMi} mi span, {region.geography.vsSiliconValley}x Silicon Valley) closed by {region.geography.roads.join(", ")}. {boundary.note}
+  </figcaption>
+</figure>

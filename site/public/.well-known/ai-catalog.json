@@ -1,0 +1,10 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:aeroplateau.co:mcp:aero-plateau",
+      "type": "application/mcp-server-card+json",
+      "url": "https://aeroplateau.co/.well-known/mcp/server-card.json"
+    }
+  ]
+}

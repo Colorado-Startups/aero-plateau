@@ -1,0 +1,61 @@
+/* Brand v5.0.0-rc.3 Light-only Prism tokens for Aero Plateau. */
+/* Light only: no dark theme. Navy #001970 is the floor; Red Rocks #FD7276 is the region accent. */
+:root {
+  color-scheme: only light;
+
+  --cs-navy: #001970;
+  --cs-navy-deep: #001252;
+  --cs-light: #FFFFFF;
+  --cs-surface: #F2F4F8;
+  --cs-surface-2: #E6E8F1;
+  --cs-rule: #D6DAE8;
+  --cs-border: #6675A9;
+  --cs-text-dim: #384C8F;
+
+  --cs-red-rocks-mist: #FEEFEF;
+  --cs-red-rocks-glow: #FD7276;
+  --cs-red-rocks-mark: #DE565D;
+  --cs-red-rocks-ink: #C3002F;
+
+  --c-ground: var(--cs-light);
+  --c-surface: var(--cs-surface);
+  --c-surface-2: var(--cs-surface-2);
+  --c-rule: var(--cs-rule);
+  --c-border: var(--cs-border);
+  --c-text: var(--cs-navy);
+  --c-text-dim: var(--cs-text-dim);
+  --c-link: #0568A4;
+  --c-focus: var(--cs-navy);
+
+  --cs-region-fill: var(--cs-red-rocks-glow);
+  --cs-region-ink: var(--cs-red-rocks-ink);
+  --cs-region-ground: var(--cs-red-rocks-mist);
+  --cs-on-region-fill: var(--cs-navy);
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --r-chisel: 4px;
+  --r-card: 10px;
+  --line-hair: 1px;
+  --line-edge: 2px;
+  --line-bold: 3px;
+
+  --size-tap: 44px;
+  --size-wrap: 1180px;
+
+  --t-step--1: 0.9375rem;
+  --t-step-0: 1.0625rem;
+  --t-step-1: 1.25rem;
+  --t-step-2: 1.5rem;
+  --t-step-3: 2rem;
+  --t-step-4: 2.75rem;
+  --t-step-5: 3.5rem;
+  --t-measure: 68ch;
+}

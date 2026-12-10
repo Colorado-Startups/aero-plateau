@@ -1,0 +1,105 @@
+---
+import Base from "../../layouts/Base.astro";
+import { loadAeroPlateauRegion, loadAnchorsFile, loadOrgsFile } from "../../lib/data";
+
+const region = loadAeroPlateauRegion();
+const anchors = loadAnchorsFile().anchors;
+const { orgs, events } = loadOrgsFile();
+const startups = orgs.filter((o) => o.category === "startup");
+const resources = orgs.filter((o) => o.category === "resource");
+---
+<Base
+  title="Directory | Aero Plateau"
+  description="Aerospace anchors, Colorado Startups startups, non-investor resources, and upcoming events in Aero Plateau."
+>
+  <section class="navy-band">
+    <div class="wrap">
+      <p class="badge">Rank #{region.activity.rank} of {region.activity.totalRegions} · {region.counts.startups} Startups · {region.counts.resources} Resources</p>
+      <h1>Aero Plateau Directory</h1>
+      <p>
+        Aerospace corridor anchors alongside startups, non-investor resources, and upcoming events from Colorado Startups open data.
+      </p>
+      <div class="btn-row">
+        <a class="button" href="#filter-controls">Filter listings</a>
+        <a class="button button--ghost" href="/data/orgs.json">Download orgs.json</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="filter-controls" aria-labelledby="directory-list-title">
+    <div class="wrap">
+      <h2 id="directory-list-title">All verified listings</h2>
+      <div class="filter-bar">
+        <label class="visually-hidden" for="dir-search">Search directory</label>
+        <input id="dir-search" type="search" placeholder="Search name, city, or sector" data-dir-search />
+        <button class="filter-btn" type="button" data-dir-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-dir-filter="anchor" aria-pressed="false">Anchors ({anchors.length})</button>
+        <button class="filter-btn" type="button" data-dir-filter="startup" aria-pressed="false">Startups ({startups.length})</button>
+        <button class="filter-btn" type="button" data-dir-filter="resource" aria-pressed="false">Resources ({resources.length})</button>
+        <button class="filter-btn" type="button" data-dir-filter="event" aria-pressed="false">Events ({events.length})</button>
+      </div>
+      <p class="card-meta" data-dir-count style="margin-bottom: 16px;">
+        Showing {anchors.length + orgs.length + events.length} entries across Aero Plateau.
+      </p>
+
+      <ul class="card-grid">
+        {anchors.map((a) => (
+          <li
+            class="card"
+            data-dir-item
+            data-kind="anchor"
+            data-search={`${a.name} ${a.city} ${a.corridorRole} ${a.summary}`}
+          >
+            <span class="tag">Anchor · {a.city}</span>
+            <h3><a href={a.sources[0].url}>{a.name}</a></h3>
+            <p>{a.summary}</p>
+            <p class="card-meta">Role: {a.corridorRole} · Read {a.sources[0].read}</p>
+          </li>
+        ))}
+
+        {startups.map((o) => (
+          <li
+            class="card"
+            data-dir-item
+            data-kind="startup"
+            data-search={`${o.name} ${o.city} ${o.sector ?? ""} ${o.description}`}
+          >
+            <span class="tag">Startup · {o.city}</span>
+            <h3><a href={o.website}>{o.name}</a></h3>
+            <p>{o.description}</p>
+            <p class="card-meta">Sector: {o.sector ?? "Startup"} · Groups: {(o.groups ?? []).join(", ")}</p>
+          </li>
+        ))}
+
+        {resources.map((o) => (
+          <li
+            class="card"
+            data-dir-item
+            data-kind="resource"
+            data-search={`${o.name} ${o.city} ${o.resourceType ?? ""} ${o.description}`}
+          >
+            <span class="tag">Resource · {o.city}</span>
+            <h3><a href={o.website}>{o.name}</a></h3>
+            <p>{o.description}</p>
+            <p class="card-meta">Stage: {o.stage} / {o.substage} · Type: {o.resourceType}</p>
+          </li>
+        ))}
+
+        {events.map((ev) => (
+          <li
+            class="card"
+            data-dir-item
+            data-kind="event"
+            data-search={`${ev.title} ${ev.city} ${ev.location}`}
+          >
+            <span class="tag">Event · {ev.city}</span>
+            <h3><a href={ev.url}>{ev.title}</a></h3>
+            <p>{ev.location}</p>
+            <p class="card-meta">Starts: {ev.start}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <script is:inline src="/js/directory.js" defer></script>
+</Base>

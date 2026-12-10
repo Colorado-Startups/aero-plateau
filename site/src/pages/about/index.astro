@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import { BOARD_URL, CC0_URL, CC_BY_4_URL, loadAeroPlateauRegion, REPO_URL } from "../../lib/data";
+
+const region = loadAeroPlateauRegion();
+---
+<Base
+  title="About | Aero Plateau"
+  description="Who builds Aero Plateau, how Colorado Startups data syncs, privacy posture, and open-source governance."
+>
+  <section class="navy-band">
+    <div class="wrap">
+      <p class="badge">Built jointly by Colorado Startups and Colorado Compute</p>
+      <h1>About Aero Plateau</h1>
+      <p>
+        An open regional hub for Colorado's High Plains aviation, spaceport, defense, and aerospace corridor.
+      </p>
+      <div class="btn-row">
+        <a class="button" href={REPO_URL}>GitHub repository</a>
+        <a class="button button--ghost" href={BOARD_URL}>Project board #25</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="governance-title">
+    <div class="wrap">
+      <h2 id="governance-title">Scope and data sync</h2>
+      <p>
+        Aero Plateau spans {region.cities.join(", ")} and nearby {region.nearby.join(", ")}, covering {region.geography.areaSqMi} square miles from Denver International Airport and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport.
+      </p>
+      <p>
+        A daily GitHub Actions workflow compares <code>data/cs-regions.json</code> against upstream <a href="https://coloradostartups.org/data/regions.json">coloradostartups.org/data/regions.json</a> so regional rank (#{region.activity.rank} of {region.activity.totalRegions}), area, cities, and 4-way counts stay aligned without manual edits.
+      </p>
+
+      <h2>Privacy and accessibility</h2>
+      <ul>
+        <li>No cookies, no third-party analytics trackers, and no login gates.</li>
+        <li>Light-only Prism palette with Navy (#001970) floor and Red Rocks (#FD7276) accents checked for WCAG contrast.</li>
+        <li>Keyboard navigation, skip links, 44 px minimum target sizes, and full table twins for visual maps.</li>
+      </ul>
+
+      <h2>Governance and licenses</h2>
+      <ul>
+        <li>Code and Aero Plateau regional files: <a href={CC0_URL}>CC0 1.0 Public Domain Dedication</a>.</li>
+        <li>Upstream Colorado Startups datasets: <a href={CC_BY_4_URL}>CC BY 4.0</a>.</li>
+        <li>Contributor guidelines, DCO sign-off policy, and security disclosures live in <a href={REPO_URL}>the repository</a>.</li>
+      </ul>
+    </div>
+  </section>
+</Base>

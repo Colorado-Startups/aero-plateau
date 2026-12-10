@@ -1,0 +1,108 @@
+---
+import Base from "../../layouts/Base.astro";
+import { AI_CLIENTS, MCP_TOOLS_SUMMARY, MCP_URL } from "../../lib/ai";
+import { dataCatalogJsonLd } from "../../lib/jsonld";
+---
+<Base
+  title="AI and MCP | Aero Plateau"
+  description="Connect Antigravity, Claude, Claude Code, OpenCode, Devin, Zed, or Copilot to the free, keyless, 10-tool Aero Plateau MCP server."
+  jsonld={[dataCatalogJsonLd()]}
+>
+  <section class="navy-band">
+    <div class="wrap">
+      <p class="badge">Free · No key · Read-only · 10 tools</p>
+      <h1>Connect your AI to Aero Plateau</h1>
+      <p>
+        Stateless Streamable HTTP MCP server at <code>{MCP_URL}</code> over Aero Plateau open data.
+      </p>
+      <div class="btn-row">
+        <button class="button" type="button" data-copy="mcp-endpoint-url" hidden>Copy /mcp URL</button>
+        <a class="button button--ghost" href="/llms.txt">Read llms.txt</a>
+      </div>
+      <pre class="code-box" style="margin-top: 16px; color: #001970;"><code id="mcp-endpoint-url">{MCP_URL}</code></pre>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="clients-title">
+    <div class="wrap">
+      <h2 id="clients-title">7 supported AI apps and CLI clients</h2>
+      <p>
+        Every client connects without an API key or login. Copy a command or drop the JSON snippet into your client config.
+      </p>
+      <ul class="card-grid">
+        {AI_CLIENTS.map((client) => (
+          <li class="card" data-client={client.id}>
+            <span class="tag">{client.effort}</span>
+            <h3>{client.name}</h3>
+            {client.command && (
+              <div>
+                <pre class="code-box"><code id={`cmd-${client.id}`}>{client.command}</code></pre>
+                <div class="btn-row">
+                  <button class="button button--secondary" type="button" data-copy={`cmd-${client.id}`} hidden>
+                    Copy command
+                  </button>
+                </div>
+              </div>
+            )}
+            {client.steps && (
+              <ol>
+                {client.steps.map((step) => <li>{step}</li>)}
+              </ol>
+            )}
+            {client.configJson && (
+              <div>
+                <p class="card-meta">Config file: <code>{client.configFilename}</code></p>
+                <pre class="code-box"><code id={`cfg-${client.id}`}>{client.configJson}</code></pre>
+                <div class="btn-row">
+                  <button class="button button--secondary" type="button" data-copy={`cfg-${client.id}`} hidden>
+                    Copy config
+                  </button>
+                </div>
+              </div>
+            )}
+            <p class="card-meta">{client.note}</p>
+            <p class="card-meta"><a href={client.docsUrl}>Official docs</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--surface" aria-labelledby="tools-title">
+    <div class="wrap">
+      <h2 id="tools-title">10 read-only MCP tools</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool name</th>
+              <th>What it returns</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MCP_TOOLS_SUMMARY.map((t) => (
+              <tr>
+                <td><code>{t.name}</code></td>
+                <td>{t.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="discovery-title">
+    <div class="wrap">
+      <h2 id="discovery-title">Machine discovery endpoints</h2>
+      <ul>
+        <li><a href="/.well-known/mcp/server-card.json"><code>/.well-known/mcp/server-card.json</code></a> (SEP-2127 MCP Server Card)</li>
+        <li><a href="/.well-known/api-catalog"><code>/.well-known/api-catalog</code></a> (RFC 9727 API catalog linkset)</li>
+        <li><a href="/.well-known/ai-catalog.json"><code>/.well-known/ai-catalog.json</code></a> (AI catalog)</li>
+        <li><a href="/llms.txt"><code>/llms.txt</code></a> and <a href="/index.md"><code>/index.md</code></a> (LLM text and Markdown twins)</li>
+      </ul>
+    </div>
+  </section>
+  <p class="visually-hidden" role="status" data-copy-status></p>
+  <script is:inline src="/js/copy.js" defer></script>
+</Base>
