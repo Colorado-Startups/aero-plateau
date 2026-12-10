@@ -155,6 +155,7 @@ describe.skipIf(!ready)("DOM gates on built pages", () => {
     const doc = parse(aiHtml);
     expect(doc.querySelectorAll("[data-client]")).toHaveLength(7);
     expect(aiHtml).toContain("~/.gemini/config/mcp_config.json");
+    expect(aiHtml).toContain("~/.config/devin/mcp_config.json");
     expect(aiHtml).toContain("serverUrl");
     expect(aiHtml).toContain("agy mcp add --type http aero-plateau https://aeroplateau.co/mcp");
     expect(aiHtml).toContain("region_overview");
