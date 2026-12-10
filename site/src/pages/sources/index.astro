@@ -1,0 +1,100 @@
+---
+import Base from "../../layouts/Base.astro";
+import { buildDataIndex, CC0_URL, CC_BY_4_URL, CS_REGIONS_SOURCE_URL, loadAnchorsFile, loadOrgsFile } from "../../lib/data";
+
+const index = buildDataIndex();
+const anchors = loadAnchorsFile().anchors;
+const { orgs } = loadOrgsFile();
+---
+<Base
+  title="Sources and Open Data | Aero Plateau"
+  description="Primary sources, SHA-256 data manifest, and open-data licenses behind Aero Plateau."
+>
+  <section class="navy-band">
+    <div class="wrap">
+      <p class="badge">CC0 1.0 &amp; CC BY 4.0</p>
+      <h1>Sources and Open Data</h1>
+      <p>
+        Every count, coordinate, and anchor on Aero Plateau traces to Colorado Startups open data or a verified primary website.
+      </p>
+      <div class="btn-row">
+        <a class="button" href="/data/index.json">Open /data/index.json</a>
+        <a class="button button--ghost" href={CS_REGIONS_SOURCE_URL}>Upstream regions.json</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="files-title">
+    <div class="wrap">
+      <h2 id="files-title">Published JSON datasets</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>Description</th>
+              <th>Bytes</th>
+              <th>SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+            {index.files.map((f) => (
+              <tr>
+                <td><a href={f.path}><code>{f.path}</code></a></td>
+                <td>{f.description}</td>
+                <td>{f.bytes.toLocaleString("en-US")}</td>
+                <td><code>{f.sha256.slice(0, 16)}...</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--surface" aria-labelledby="anchor-sources-title">
+    <div class="wrap">
+      <h2 id="anchor-sources-title">Primary anchor citations</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Anchor</th>
+              <th>Source</th>
+              <th>Read date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {anchors.flatMap((a) =>
+              a.sources.map((s) => (
+                <tr>
+                  <td>{a.name}</td>
+                  <td><a href={s.url}>{s.title}</a></td>
+                  <td>{s.read}</td>
+                </tr>
+              )),
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="org-sources-title">
+    <div class="wrap">
+      <h2 id="org-sources-title">Colorado Startups open-data organizations ({orgs.length})</h2>
+      <p>
+        Startup and resource records are sourced from <a href="https://coloradostartups.org/data/">Colorado Startups open data</a> under <a href={CC_BY_4_URL}>CC BY 4.0</a>. Aero Plateau's own code and anchor index are dedicated under <a href={CC0_URL}>CC0 1.0</a>.
+      </p>
+      <ul>
+        {orgs.map((o) => (
+          <li>
+            <strong>{o.name}</strong> ({o.city}): {o.sources.map((src, i) => (
+              <>{i > 0 && ", "}<a href={src}>{new URL(src).hostname}</a></>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

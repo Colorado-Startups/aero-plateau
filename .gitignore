@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+
+# Node, Astro, Wrangler
+node_modules/
+site/dist/
+site/.astro/
+site/coverage/
+site/.wrangler/
+.wrangler/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

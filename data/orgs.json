@@ -1,0 +1,198 @@
+{
+  "generated": "2026-12-10",
+  "region": "aero-plateau",
+  "sourceAttribution": {
+    "provider": "Colorado Startups",
+    "url": "https://coloradostartups.org/data/",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "orgs": [
+    {
+      "id": "true-anomaly",
+      "name": "True Anomaly",
+      "category": "startup",
+      "city": "Centennial",
+      "sector": "Space and aerospace",
+      "groups": ["Overall"],
+      "website": "https://www.trueanomaly.space",
+      "description": "Builds spacecraft and autonomy software. Defense customers use them to run and inspect assets in orbit.",
+      "sources": [
+        "https://www.trueanomaly.space/newsroom/true-anomaly-announces-significant-expansion-into-california-with-long-beach-campus",
+        "https://coloradostartups.org/data/companies.json"
+      ]
+    },
+    {
+      "id": "dapple-security",
+      "name": "Dapple Security",
+      "category": "startup",
+      "city": "Centennial",
+      "sector": "Cybersecurity",
+      "foundedYear": 2022,
+      "groups": ["Startup"],
+      "website": "https://dapplesecurity.com/",
+      "description": "Builds passwordless login for businesses. It turns a fingerprint into a passkey on demand and stores no biometric data.",
+      "sources": [
+        "https://www.engine.is/news/startupseverywhere-centennial-colo",
+        "https://www.prweb.com/releases/cybersecurity-startup-dapple-security-raises-2-3-million-in-pre-seed-round-302062740.html",
+        "https://coloradostartups.org/data/companies.json"
+      ]
+    },
+    {
+      "id": "termscout",
+      "name": "TermScout",
+      "category": "startup",
+      "city": "Centennial",
+      "sector": "Software",
+      "groups": ["Overall"],
+      "website": "https://www.termscout.com/",
+      "description": "Analyzes, benchmarks and certifies contracts as data. Software buyers and sellers use it to speed up deal reviews.",
+      "sources": [
+        "https://www.termscout.com/about",
+        "https://coloradostartups.org/data/companies.json"
+      ]
+    },
+    {
+      "id": "freedom-58-project",
+      "name": "Freedom 58 Project",
+      "category": "startup",
+      "city": "Centennial",
+      "sector": "Nonprofit and community",
+      "foundedYear": 2009,
+      "groups": ["Community Picks"],
+      "website": "https://freedom58project.com",
+      "description": "Fights human trafficking. It runs an art exhibit and community education. It also trains law enforcement.",
+      "sources": [
+        "https://freedom58project.com/who-we-are",
+        "https://freedom58project.com",
+        "https://coloradostartups.org/data/companies.json"
+      ]
+    },
+    {
+      "id": "mind-spa",
+      "name": "Mind Spa",
+      "category": "startup",
+      "city": "Greenwood Village",
+      "sector": "Health care",
+      "groups": ["Community Picks"],
+      "website": "https://mindspadenver.com",
+      "description": "Runs a mental health clinic with a focus on veterans and first responders. It offers magnetic stimulation, ketamine infusion, hyperbaric oxygen and psychotherapy.",
+      "sources": [
+        "https://mindspadenver.com",
+        "https://coloradostartups.org/data/companies.json"
+      ]
+    },
+    {
+      "id": "the-third-place-for-kids",
+      "name": "The Third Place for Kids",
+      "category": "startup",
+      "city": "Parker",
+      "sector": "Nonprofit and community",
+      "groups": ["Community Picks"],
+      "website": "https://thethirdplaceforkids.org",
+      "description": "Runs a sensory-friendly community center. It is for families with neurodivergent and disabled children.",
+      "sources": [
+        "https://thethirdplaceforkids.org",
+        "https://coloradostartups.org/data/companies.json"
+      ]
+    },
+    {
+      "id": "centennial-airport",
+      "name": "Centennial Airport",
+      "category": "resource",
+      "city": "Centennial",
+      "stage": "launch",
+      "substage": "develop",
+      "resourceType": "government",
+      "website": "https://centennialairport.com",
+      "description": "The busiest general aviation airport in the nation in 2023, home to more than 125 aviation businesses in the south Denver metro.",
+      "sources": [
+        "https://centennialairport.com",
+        "https://coloradostartups.org/data/resources.json"
+      ]
+    },
+    {
+      "id": "colorado-air-and-space-port",
+      "name": "Colorado Air and Space Port",
+      "category": "resource",
+      "city": "Watkins",
+      "stage": "launch",
+      "substage": "develop",
+      "resourceType": "government",
+      "website": "https://www.coloradoairandspaceport.com",
+      "description": "Colorado's first FAA-licensed commercial spaceport, in Watkins on the I-70 corridor. Supports horizontal launch and landing operations.",
+      "sources": [
+        "https://www.coloradoairandspaceport.com",
+        "https://coloradostartups.org/data/resources.json"
+      ]
+    },
+    {
+      "id": "arrow",
+      "name": "Arrow",
+      "category": "resource",
+      "city": "Centennial",
+      "stage": "support",
+      "substage": "organizations",
+      "resourceType": "other",
+      "website": "https://www.arrow.com/",
+      "description": "Large company with an office in Centennial.",
+      "sources": [
+        "https://www.arrow.com/",
+        "https://coloradostartups.org/data/resources.json"
+      ]
+    },
+    {
+      "id": "fast-enterprises",
+      "name": "Fast Enterprises",
+      "category": "resource",
+      "city": "Centennial",
+      "stage": "support",
+      "substage": "organizations",
+      "resourceType": "other",
+      "website": "https://www.fastenterprises.com/",
+      "description": "The company makes software products for government agencies that deliver essential services. It has an office in Centennial.",
+      "sources": [
+        "https://www.fastenterprises.com/",
+        "https://coloradostartups.org/data/resources.json"
+      ]
+    },
+    {
+      "id": "trizetto",
+      "name": "TriZetto",
+      "category": "resource",
+      "city": "Englewood",
+      "stage": "support",
+      "substage": "organizations",
+      "resourceType": "other",
+      "website": "https://www.cognizant.com/trizetto/",
+      "description": "Healthcare technology and services for health plans, hospitals and health systems. It is from Cognizant. It has an office in Englewood.",
+      "sources": [
+        "https://www.cognizant.com/trizetto/",
+        "https://coloradostartups.org/data/resources.json"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "lets-vibe-2026-12-22",
+      "title": "Let's Vibe AI Meetup at The Guild in South Denver by Let's Vibe",
+      "start": "2026-12-22T18:00:00-07:00",
+      "end": "2026-12-22T20:30:00-07:00",
+      "city": "Englewood",
+      "location": "The Guild, 3435 S Inca St Apt C, Englewood, CO 80110, USA",
+      "inPerson": true,
+      "url": "https://letsvibe.org/",
+      "source": "https://coloradostartups.org/data/events.json"
+    },
+    {
+      "id": "lets-vibe-2027-01-26",
+      "title": "Let's Vibe AI Meetup at The Guild in South Denver by Let's Vibe",
+      "start": "2027-01-26T18:00:00-07:00",
+      "end": "2027-01-26T20:30:00-07:00",
+      "city": "Englewood",
+      "location": "The Guild, 3435 S Inca St Apt C, Englewood, CO 80110, USA",
+      "inPerson": true,
+      "url": "https://letsvibe.org/",
+      "source": "https://coloradostartups.org/data/events.json"
+    }
+  ]
+}

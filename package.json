@@ -1,0 +1,22 @@
+{
+  "name": "aero-plateau-root",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "site"
+  ],
+  "scripts": {
+    "dev": "npm run -w @aero-plateau/site dev",
+    "build": "npm run -w @aero-plateau/site build",
+    "check": "npm run -w @aero-plateau/site check",
+    "test": "npm run -w @aero-plateau/site test"
+  },
+  "allowScripts": {
+    "fsevents": false,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261123.1": true
+  }
+}

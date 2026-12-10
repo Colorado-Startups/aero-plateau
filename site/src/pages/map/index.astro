@@ -1,0 +1,95 @@
+---
+import Base from "../../layouts/Base.astro";
+import CorridorMapSvg from "../../components/CorridorMapSvg.astro";
+import { loadAeroPlateauRegion, loadAnchorsFile, loadBoundary } from "../../lib/data";
+
+const region = loadAeroPlateauRegion();
+const anchors = loadAnchorsFile().anchors;
+const boundary = loadBoundary();
+---
+<Base
+  title="Corridor Map | Aero Plateau"
+  description={`Corridor boundary loop (${region.geography.areaSqMi} sq mi, ${region.geography.spanMi} mi span) and verified aviation and aerospace anchors across Aero Plateau.`}
+>
+  <section class="navy-band">
+    <div class="wrap">
+      <p class="badge">Rank #{region.activity.rank} of {region.activity.totalRegions} · {region.geography.areaSqMi} sq mi</p>
+      <h1>Aero Plateau Corridor Map</h1>
+      <p>
+        {region.geography.spanMi} miles across Colorado's High Plains aerospace corridor ({region.geography.vsSiliconValley}x Silicon Valley).
+      </p>
+      <div class="btn-row">
+        <a class="button" href="#plotted-points">Jump to plotted coordinates</a>
+        <a class="button button--ghost" href="/directory/">Browse full directory</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <CorridorMapSvg />
+    </div>
+  </section>
+
+  <section class="band band--surface" id="plotted-points" aria-labelledby="anchors-table-title">
+    <div class="wrap">
+      <h2 id="anchors-table-title">Plotted anchors and corridor hubs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Anchor</th>
+              <th>City</th>
+              <th>Role</th>
+              <th>Inside loop</th>
+              <th>Coordinates</th>
+              <th>Primary source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {anchors.map((a) => (
+              <tr>
+                <td><strong>{a.name}</strong></td>
+                <td>{a.city}</td>
+                <td>{a.corridorRole}</td>
+                <td>{a.insideBoundary ? "Yes" : "Corridor gateway / peer"}</td>
+                <td><code>{a.location.lat.toFixed(4)}, {a.location.lon.toFixed(4)}</code></td>
+                <td><a href={a.sources[0].url}>{a.sources[0].title}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="roads-title">
+    <div class="wrap">
+      <h2 id="roads-title">Boundary roads and communities</h2>
+      <p>
+        {boundary.method}. {boundary.note}
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-value">{region.geography.areaSqMi} sq mi</span>
+          <span class="kpi-label">Area from cs-regions.json</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">{region.geography.spanMi} mi</span>
+          <span class="kpi-label">Maximum corridor span</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">{region.geography.vsSiliconValley}x</span>
+          <span class="kpi-label">Relative to Silicon Valley</span>
+        </div>
+      </div>
+      <h3>Bounding loop roads</h3>
+      <ol>
+        {region.geography.roads.map((road) => <li>{road}</li>)}
+      </ol>
+      <h3>Core cities and nearby communities</h3>
+      <p><strong>Core cities:</strong> {region.cities.join(", ")}.</p>
+      <p><strong>Nearby:</strong> {region.nearby.join(", ")}.</p>
+    </div>
+  </section>
+</Base>

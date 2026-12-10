@@ -1,0 +1,20 @@
+---
+import { NAV_LINKS } from "../lib/nav";
+
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img src="/art/aero-plateau-512.png" width="48" height="48" alt="Aero Plateau crest" />
+      <span>Aero Plateau</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      {NAV_LINKS.map((link) => (
+        <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,28 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://aeroplateau.co/",
+      "service-desc": [
+        { "href": "https://aeroplateau.co/llms.txt", "type": "text/plain" },
+        { "href": "https://aeroplateau.co/.well-known/ai-catalog.json", "type": "application/ai-catalog+json" },
+        { "href": "https://aeroplateau.co/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" }
+      ],
+      "service": [
+        { "href": "https://aeroplateau.co/mcp" }
+      ],
+      "item": [
+        { "href": "https://aeroplateau.co/data/cs-regions.json", "type": "application/json" },
+        { "href": "https://aeroplateau.co/data/anchors.json", "type": "application/json" },
+        { "href": "https://aeroplateau.co/data/orgs.json", "type": "application/json" },
+        { "href": "https://aeroplateau.co/data/index.json", "type": "application/json" }
+      ]
+    },
+    {
+      "anchor": "https://aeroplateau.co/mcp",
+      "service-doc": [
+        { "href": "https://aeroplateau.co/llms.txt", "type": "text/plain" },
+        { "href": "https://aeroplateau.co/ai/", "type": "text/html" }
+      ]
+    }
+  ]
+}
