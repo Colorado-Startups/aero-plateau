@@ -36,7 +36,8 @@ Issues labelled `good first issue` are a good place to start.
 | `read` is the ISO date you read it, never a future one | Reviewer |
 | Quotes are concise (15 words or fewer) | Reviewer |
 | Zero em dashes or spaced en dashes in prose | `.github/workflows/ci.yml` |
-| Valid YAML in `.github/` and valid JSON across the repo | `.github/workflows/ci.yml` |
+| Valid workflow and Dependabot YAML, plus valid JSON across the repo | `.github/workflows/ci.yml` |
+| Valid YAML in issue forms, discussion forms, and `.github/dco.yml` | Reviewer |
 
 ## Who decides
 
