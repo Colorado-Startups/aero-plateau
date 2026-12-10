@@ -44,7 +44,7 @@ const EMPTY_DATA: OpenData = {
   index: null,
 };
 
-let cachedData: Promise<OpenData> | null = null;
+let cachedData: OpenData | null = null;
 
 async function fetchJsonAsset(assets: Assets, path: string): Promise<any> {
   const res = await assets.fetch(new Request(`https://assets.invalid/data/${path}`));
@@ -52,33 +52,33 @@ async function fetchJsonAsset(assets: Assets, path: string): Promise<any> {
   return res.json();
 }
 
-export function loadOpenData(assets: Assets | undefined): Promise<OpenData> {
-  if (!assets) return Promise.resolve(EMPTY_DATA);
-  cachedData ??= Promise.all([
-    fetchJsonAsset(assets, "cs-regions.json"),
-    fetchJsonAsset(assets, "anchors.json"),
-    fetchJsonAsset(assets, "orgs.json"),
-    fetchJsonAsset(assets, "index.json"),
-  ])
-    .then(([regionsPayload, anchorsPayload, orgsPayload, indexPayload]) => {
-      const regions = Array.isArray(regionsPayload) ? regionsPayload : regionsPayload.regions;
-      if (!Array.isArray(regions) || !Array.isArray(anchorsPayload?.anchors) || !Array.isArray(orgsPayload?.orgs)) {
-        throw new Error("/data/: unexpected payload shape");
-      }
-      return {
-        regions,
-        anchors: anchorsPayload.anchors,
-        orgs: orgsPayload.orgs,
-        events: Array.isArray(orgsPayload.events) ? orgsPayload.events : [],
-        index: indexPayload,
-      };
-    })
-    .catch((err: unknown) => {
-      console.error(JSON.stringify({ msg: "mcp: open data load failed", err: String(err) }));
-      cachedData = null;
-      return EMPTY_DATA;
-    });
-  return cachedData;
+export async function loadOpenData(assets: Assets | undefined): Promise<OpenData> {
+  if (!assets) return EMPTY_DATA;
+  if (cachedData) return cachedData;
+  try {
+    const [regionsPayload, anchorsPayload, orgsPayload, indexPayload] = await Promise.all([
+      fetchJsonAsset(assets, "cs-regions.json"),
+      fetchJsonAsset(assets, "anchors.json"),
+      fetchJsonAsset(assets, "orgs.json"),
+      fetchJsonAsset(assets, "index.json"),
+    ]);
+    const regions = Array.isArray(regionsPayload) ? regionsPayload : regionsPayload.regions;
+    if (!Array.isArray(regions) || !Array.isArray(anchorsPayload?.anchors) || !Array.isArray(orgsPayload?.orgs)) {
+      throw new Error("/data/: unexpected payload shape");
+    }
+    const loaded: OpenData = {
+      regions,
+      anchors: anchorsPayload.anchors,
+      orgs: orgsPayload.orgs,
+      events: Array.isArray(orgsPayload.events) ? orgsPayload.events : [],
+      index: indexPayload,
+    };
+    cachedData = loaded;
+    return loaded;
+  } catch (err: unknown) {
+    console.error(JSON.stringify({ msg: "mcp: open data load failed", err: String(err) }));
+    return EMPTY_DATA;
+  }
 }
 
 export function resetOpenDataCache(): void {
@@ -327,15 +327,19 @@ export function buildServer(data: OpenData): McpServer {
     "list_events",
     {
       title: "List Aero Plateau upcoming events",
-      description: "List upcoming startup and community events in Aero Plateau from Colorado Startups open data.",
+      description: "List non-expired startup and community events in Aero Plateau from Colorado Startups open data.",
       inputSchema: z.object({
         from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Earliest date YYYY-MM-DD"),
         to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Latest date YYYY-MM-DD"),
+        includePast: z.boolean().optional().describe("Include events whose end timestamp has already passed (default false)"),
       }),
       annotations: READ_ONLY,
     },
-    async ({ from, to }) => {
+    async ({ from, to, includePast }) => {
+      const nowMs = Date.now();
       const filtered = data.events.filter((ev) => {
+        const endMs = Date.parse(ev.end);
+        if (!includePast && Number.isFinite(endMs) && endMs <= nowMs) return false;
         const day = ev.start.slice(0, 10);
         if (from && day < from) return false;
         if (to && day > to) return false;

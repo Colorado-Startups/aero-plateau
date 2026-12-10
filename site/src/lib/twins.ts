@@ -64,12 +64,12 @@ function buildMapTwin(): string[] {
 }
 
 function buildDirectoryTwin(): string[] {
-  const { orgs, events } = loadOrgsFile();
+  const { generated, orgs, events } = loadOrgsFile();
   const anchors = loadAnchorsFile().anchors;
   return [
     "# Directory",
     "",
-    "> Verified aerospace anchors, startups, non-investor resources, and upcoming events across Aero Plateau.",
+    "> Verified aerospace anchors, startups, non-investor resources, and dated events snapshot across Aero Plateau.",
     "",
     "## Aerospace and corridor anchors",
     "",
@@ -83,7 +83,7 @@ function buildDirectoryTwin(): string[] {
     "",
     ...orgs.filter((o) => o.category === "resource").map((o) => `- [${o.name}](${o.website}) (${o.city}): ${o.description}`),
     "",
-    "## Upcoming events",
+    `## Events snapshot (as of ${generated})`,
     "",
     ...events.map((e) => `- [${e.title}](${e.url}) (${e.city}, ${e.start})`),
     "",

@@ -171,6 +171,74 @@ describe("Aero Plateau /mcp Worker", () => {
     expect(workersDev.headers.get("X-Frame-Options")).toBe("DENY");
   });
 
+  it("recovers cleanly when a cold asset load fails and filters expired events", async () => {
+    let failFirst = true;
+    const flakyAssets: Assets = {
+      async fetch(req: Request): Promise<Response> {
+        if (failFirst) {
+          failFirst = false;
+          return new Response("boom", { status: 503 });
+        }
+        return mockAssets.fetch(req);
+      },
+    };
+
+    const first = await worker.fetch(
+      new Request("https://aeroplateau.co/mcp", {
+        method: "POST",
+        headers: HEADERS,
+        body: rpc("tools/call", { name: "region_overview", arguments: {} }),
+      }),
+      { ASSETS: flakyAssets },
+    );
+    expect(first.status).toBe(200);
+    expect((await rpcJson(first)).result.isError).toBe(true);
+
+    const second = await worker.fetch(
+      new Request("https://aeroplateau.co/mcp", {
+        method: "POST",
+        headers: HEADERS,
+        body: rpc("tools/call", { name: "region_overview", arguments: {} }),
+      }),
+      { ASSETS: flakyAssets },
+    );
+    expect(second.status).toBe(200);
+    expect(JSON.parse((await rpcJson(second)).result.content[0].text).rankBadge).toBe("#4 of 6");
+
+    const pastOnlyAssets: Assets = {
+      async fetch(req: Request): Promise<Response> {
+        const res = await mockAssets.fetch(req);
+        if (new URL(req.url).pathname === "/data/orgs.json") {
+          const payload = await res.json();
+          payload.events.push({
+            id: "past-event",
+            title: "Past Meetup",
+            start: "2020-01-01T18:00:00-07:00",
+            end: "2020-01-01T20:00:00-07:00",
+            city: "Centennial",
+            location: "Centennial",
+            inPerson: true,
+            url: "https://example.org/",
+            source: "https://example.org/",
+          });
+          return new Response(JSON.stringify(payload), { status: 200 });
+        }
+        return res;
+      },
+    };
+    resetOpenDataCache();
+    const upcomingRes = await worker.fetch(
+      new Request("https://aeroplateau.co/mcp", {
+        method: "POST",
+        headers: HEADERS,
+        body: rpc("tools/call", { name: "list_events", arguments: {} }),
+      }),
+      { ASSETS: pastOnlyAssets },
+    );
+    const upcomingData = JSON.parse((await rpcJson(upcomingRes)).result.content[0].text);
+    expect(upcomingData.events.some((e: any) => e.id === "past-event")).toBe(false);
+  });
+
   it("rejects malformed JSON with 400 and oversized bodies with 413", async () => {
     const badJson = await worker.fetch(
       new Request("https://aeroplateau.co/mcp", { method: "POST", headers: HEADERS, body: "{" }),

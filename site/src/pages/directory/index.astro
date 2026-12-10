@@ -4,7 +4,8 @@ import { loadAeroPlateauRegion, loadAnchorsFile, loadOrgsFile } from "../../lib/
 
 const region = loadAeroPlateauRegion();
 const anchors = loadAnchorsFile().anchors;
-const { orgs, events } = loadOrgsFile();
+const orgsData = loadOrgsFile();
+const { orgs, events } = orgsData;
 const startups = orgs.filter((o) => o.category === "startup");
 const resources = orgs.filter((o) => o.category === "resource");
 ---
@@ -95,7 +96,7 @@ const resources = orgs.filter((o) => o.category === "resource");
             <span class="tag">Event · {ev.city}</span>
             <h3><a href={ev.url}>{ev.title}</a></h3>
             <p>{ev.location}</p>
-            <p class="card-meta">Starts: {ev.start}</p>
+            <p class="card-meta">Snapshot as of {orgsData.generated} · Starts: {ev.start}</p>
           </li>
         ))}
       </ul>
