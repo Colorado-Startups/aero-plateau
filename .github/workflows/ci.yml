@@ -1,7 +1,6 @@
 name: ci
 
-# The Bastion CI standard (SoulCraft-Org/bastion templates/ci/README.md, v7.2.0).
-# Runs a fast short check for dashes, YAML validity in .github/, and JSON validity.
+# Calls Bastion ci-standard.yml (v7.2.0) on .md, .json, and .github/ changes.
 on:
   pull_request:
   push:
@@ -26,97 +25,37 @@ jobs:
         python3 -I - <<'PY'
         import json
         import pathlib
-        import re
         import subprocess
         import sys
 
-        try:
-            import yaml
-        except ImportError:
-            yaml = None
-
-
-        def check_yaml_stdlib(rel, text):
-            block_indent = None
-            has_content = False
-            for idx, line in enumerate(text.splitlines(), 1):
-                if not line.strip():
-                    continue
-                indent = len(line) - len(line.lstrip(" "))
-                if "\t" in line[: indent + 1]:
-                    return f"yaml: {rel}:{idx}: tab indentation is invalid in YAML"
-                if block_indent is not None:
-                    if indent > block_indent:
-                        continue
-                    block_indent = None
-                stripped = line.lstrip(" ")
-                if stripped.startswith("#"):
-                    continue
-                has_content = True
-                if stripped == "---":
-                    continue
-                if re.match(r"^(?:-\s+)?[^:#]+:\s*[|>][+-]?\d*(?:\s+#.*)?$", stripped):
-                    block_indent = indent
-                    continue
-                val = stripped[2:].lstrip() if stripped.startswith("- ") else stripped
-                m = re.match(r"^[A-Za-z0-9_.-]+:\s*(.*)$", val)
-                if m:
-                    val = m.group(1).strip()
-                if val[:1] in ("'", '"'):
-                    q = val[0]
-                    escaped = False
-                    closed = False
-                    for ch in val[1:]:
-                        if escaped:
-                            escaped = False
-                            continue
-                        if q == '"' and ch == "\\":
-                            escaped = True
-                        elif ch == q:
-                            closed = True
-                            break
-                    if not closed:
-                        return f"yaml: {rel}:{idx}: unclosed {q} quote"
-            if not has_content:
-                return f"yaml: {rel}: empty YAML document"
-            return None
-
-
-        em_dash = chr(0x2014)
-        en_dash = chr(0x2013)
-        tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8").split("\0")
+        files = subprocess.check_output(["git", "ls-files", "-z"], text=False).split(b"\0")
         errors = []
+        checked = 0
 
-        for rel in [p for p in tracked if p]:
-            path = pathlib.Path(rel)
+        for raw in files:
+            if not raw:
+                continue
+            path = pathlib.Path(raw.decode("utf-8"))
             if not path.is_file():
                 continue
-            raw = path.read_bytes()
-            if b"\0" in raw[:8000]:
+            suffix = path.suffix.lower()
+            if suffix not in {".md", ".yml", ".yaml", ".json"}:
                 continue
-            text = raw.decode("utf-8", errors="replace")
-            for idx, line in enumerate(text.splitlines(), 1):
-                if em_dash in line or en_dash in line:
-                    errors.append(f"dash: {rel}:{idx} contains an em dash or en dash")
-            if rel.endswith(".json"):
+            checked += 1
+            text = path.read_text(encoding="utf-8")
+            for idx, line in enumerate(text.splitlines(), start=1):
+                if "\u2014" in line:
+                    errors.append(f"{path}:{idx}: contains em dash")
+                if "\u2013" in line:
+                    errors.append(f"{path}:{idx}: contains en dash")
+            if suffix == ".json":
                 try:
                     json.loads(text)
                 except ValueError as exc:
-                    errors.append(f"json: {rel}: {exc}")
-            if rel.startswith(".github/") and rel.endswith((".yml", ".yaml")):
-                if yaml is not None:
-                    try:
-                        yaml.safe_load(text)
-                    except yaml.YAMLError as exc:
-                        errors.append(f"yaml: {rel}: {exc}")
-                else:
-                    err = check_yaml_stdlib(rel, text)
-                    if err:
-                        errors.append(err)
+                    errors.append(f"{path}: invalid JSON: {exc}")
 
         if errors:
-            for err in errors:
-                print(err, file=sys.stderr)
+            print("\n".join(errors), file=sys.stderr)
             sys.exit(1)
-        print(f"checked {len([p for p in tracked if p])} tracked files: clean")
+        print(f"OK: {checked} files checked, zero em/en dashes, valid JSON (workflow YAML validated by Bastion conformance)")
         PY

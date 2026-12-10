@@ -38,4 +38,4 @@ Aero Plateau (`aeroplateau.co`) is public regional documentation and a static we
 
 ## Secrets
 
-No repository secrets are configured. `sync-cs-data.yml` uses the scoped `GITHUB_TOKEN` (`contents: write` and `pull-requests: write` on the sync job only) to propose pull requests.
+No repository secrets are configured. `sync-cs-data.yml` uses the scoped `GITHUB_TOKEN` (`contents: read` and `issues: write` on the `sync` job only) to compare `https://coloradostartups.org/data/regions.json` against `data/cs-regions.json` and open one deduplicated handoff issue when upstream data changes.

@@ -8,7 +8,7 @@ Instructions for every coding agent in this repo. OpenCode reads this file, and 
 | Core and nearby cities | Core: Centennial, Lone Tree, Greenwood Village. Nearby: Watkins, Parker, Englewood, Littleton, Highlands Ranch, Castle Rock |
 | Next work | [Board #25](https://github.com/orgs/Colorado-Startups/projects/25). Track work with `Refs #N` until the wave completes |
 | Design system | Light-only Prism palette: `#FD7276` (Red Rocks) accent on `#001970` (navy) floor |
-| Data sync | `.github/workflows/sync-cs-data.yml` fetches `https://coloradostartups.org/data/regions.json` into `data/cs-regions.json` and opens a signed-off PR when changed |
+| Data sync | `.github/workflows/sync-cs-data.yml` compares `https://coloradostartups.org/data/regions.json` against `data/cs-regions.json` and files one deduplicated handoff issue when changed |
 | Test locally | Fast checks only (under 30 seconds): dash/YAML/JSON validation before pushing |
 | Test in CI | `.github/workflows/ci.yml` calls Bastion `ci-standard.yml` (`ci / ci-ok` + `DCO`) |
 | Shipping | Branch off `origin/main`, commit with `git commit -s` (DCO sign-off), push the branch, and open a pull request. Never push to `main` |
