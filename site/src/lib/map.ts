@@ -84,7 +84,7 @@ export function polygonPath(boundary: BoundaryFile, proj: MapProjection): string
   );
 }
 
-export function pointInsidePolygon([lon, lat]: [number, number], ring: readonly [number, number][]): boolean {
+export function pointInsidePolygon([lon, lat]: [number, number], ring: readonly (readonly number[])[]): boolean {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [xi, yi] = ring[i];

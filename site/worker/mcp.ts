@@ -9,6 +9,7 @@ import {
 import * as z from "zod";
 import regionBoundary from "../../data/region-boundary.json";
 import type { Anchor, CorridorEvent, CsRegion, Org } from "../src/lib/data";
+import { pointInsidePolygon } from "../src/lib/map";
 import { applySecurityHeaders } from "./security-headers";
 
 const SITE_HOSTS = ["aeroplateau.co", "www.aeroplateau.co"] as const;
@@ -36,14 +37,6 @@ export interface OpenData {
   index: unknown;
 }
 
-const EMPTY_DATA: OpenData = {
-  regions: [],
-  anchors: [],
-  orgs: [],
-  events: [],
-  index: null,
-};
-
 let cachedData: OpenData | null = null;
 
 async function fetchJsonAsset(assets: Assets, path: string): Promise<any> {
@@ -53,32 +46,27 @@ async function fetchJsonAsset(assets: Assets, path: string): Promise<any> {
 }
 
 export async function loadOpenData(assets: Assets | undefined): Promise<OpenData> {
-  if (!assets) return EMPTY_DATA;
+  if (!assets) throw new Error("ASSETS binding unavailable");
   if (cachedData) return cachedData;
-  try {
-    const [regionsPayload, anchorsPayload, orgsPayload, indexPayload] = await Promise.all([
-      fetchJsonAsset(assets, "cs-regions.json"),
-      fetchJsonAsset(assets, "anchors.json"),
-      fetchJsonAsset(assets, "orgs.json"),
-      fetchJsonAsset(assets, "index.json"),
-    ]);
-    const regions = Array.isArray(regionsPayload) ? regionsPayload : regionsPayload.regions;
-    if (!Array.isArray(regions) || !Array.isArray(anchorsPayload?.anchors) || !Array.isArray(orgsPayload?.orgs)) {
-      throw new Error("/data/: unexpected payload shape");
-    }
-    const loaded: OpenData = {
-      regions,
-      anchors: anchorsPayload.anchors,
-      orgs: orgsPayload.orgs,
-      events: Array.isArray(orgsPayload.events) ? orgsPayload.events : [],
-      index: indexPayload,
-    };
-    cachedData = loaded;
-    return loaded;
-  } catch (err: unknown) {
-    console.error(JSON.stringify({ msg: "mcp: open data load failed", err: String(err) }));
-    return EMPTY_DATA;
+  const [regionsPayload, anchorsPayload, orgsPayload, indexPayload] = await Promise.all([
+    fetchJsonAsset(assets, "cs-regions.json"),
+    fetchJsonAsset(assets, "anchors.json"),
+    fetchJsonAsset(assets, "orgs.json"),
+    fetchJsonAsset(assets, "index.json"),
+  ]);
+  const regions = Array.isArray(regionsPayload) ? regionsPayload : regionsPayload.regions;
+  if (!Array.isArray(regions) || !Array.isArray(anchorsPayload?.anchors) || !Array.isArray(orgsPayload?.orgs)) {
+    throw new Error("/data/: unexpected payload shape");
   }
+  const loaded: OpenData = {
+    regions,
+    anchors: anchorsPayload.anchors,
+    orgs: orgsPayload.orgs,
+    events: Array.isArray(orgsPayload.events) ? orgsPayload.events : [],
+    index: indexPayload,
+  };
+  cachedData = loaded;
+  return loaded;
 }
 
 export function resetOpenDataCache(): void {
@@ -87,17 +75,6 @@ export function resetOpenDataCache(): void {
 
 function words(input: string): string[] {
   return input.toLowerCase().normalize("NFKC").match(/[\p{L}\p{N}]{2,}/gu) ?? [];
-}
-
-function insidePolygon([lon, lat]: [number, number], ring: readonly number[][]): boolean {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i];
-    const [xj, yj] = ring[j];
-    const hit = yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
-    if (hit) inside = !inside;
-  }
-  return inside;
 }
 
 const ok = (payload: unknown) => ({
@@ -301,17 +278,21 @@ export function buildServer(data: OpenData): McpServer {
     {
       title: "Check Aero Plateau boundary loop",
       description: "Return the named bounding roads and geography stats from cs-regions.json. Optionally pass lat and lon to test if a coordinate is inside the loop.",
-      inputSchema: z.object({
-        lat: z.number().min(-90).max(90).optional(),
-        lon: z.number().min(-180).max(180).optional(),
-      }),
+      inputSchema: z
+        .object({
+          lat: z.number().min(-90).max(90).optional(),
+          lon: z.number().min(-180).max(180).optional(),
+        })
+        .refine((v) => (v.lat === undefined) === (v.lon === undefined), {
+          message: "Provide both lat and lon together.",
+        }),
       annotations: READ_ONLY,
     },
     async ({ lat, lon }) => {
       const region = data.regions.find((r) => r.id === "aero-plateau");
       const ring = regionBoundary.geometry.coordinates[0] ?? [];
       const pointCheck =
-        lat !== undefined && lon !== undefined ? { insideLoop: insidePolygon([lon, lat], ring), query: { lat, lon } } : {};
+        lat !== undefined && lon !== undefined ? { insideLoop: pointInsidePolygon([lon, lat], ring), query: { lat, lon } } : {};
       return ok({
         region: "aero-plateau",
         geography: region?.geography ?? null,

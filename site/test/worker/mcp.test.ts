@@ -191,8 +191,9 @@ describe("Aero Plateau /mcp Worker", () => {
       }),
       { ASSETS: flakyAssets },
     );
-    expect(first.status).toBe(200);
-    expect((await rpcJson(first)).result.isError).toBe(true);
+    expect(first.status).toBe(503);
+    const firstBody = await first.json();
+    expect(firstBody.error.code).toBe(-32603);
 
     const second = await worker.fetch(
       new Request("https://aeroplateau.co/mcp", {
@@ -204,6 +205,19 @@ describe("Aero Plateau /mcp Worker", () => {
     );
     expect(second.status).toBe(200);
     expect(JSON.parse((await rpcJson(second)).result.content[0].text).rankBadge).toBe("#4 of 6");
+
+    const unpaired = await worker.fetch(
+      new Request("https://aeroplateau.co/mcp", {
+        method: "POST",
+        headers: HEADERS,
+        body: rpc("tools/call", { name: "check_corridor_boundary", arguments: { lat: 39.7 } }),
+      }),
+      { ASSETS: mockAssets },
+    );
+    expect(unpaired.status).toBe(200);
+    const unpairedResult = (await rpcJson(unpaired)).result;
+    expect(unpairedResult.isError).toBe(true);
+    expect(unpairedResult.content[0].text).toContain("Provide both lat and lon together.");
 
     const pastOnlyAssets: Assets = {
       async fetch(req: Request): Promise<Response> {

@@ -1,6 +1,6 @@
 # Aero Plateau
 
-<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.2/dist/crests/aero-plateau-512.png" alt="Aero Plateau crest" width="72">
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/aero-plateau-512.png" alt="Aero Plateau crest" width="72">
 
 The Colorado Startups region spanning DIA and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport. Core cities: **Centennial**, **Lone Tree**, **Greenwood Village**. Nearby: **Watkins**, **Parker**, **Englewood**, **Littleton**, **Highlands Ranch**, **Castle Rock**.
 
