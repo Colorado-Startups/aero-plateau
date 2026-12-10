@@ -1,0 +1,39 @@
+# Dependabot keeps GitHub Actions and npm packages current and opens a pull
+# request when one has a known vulnerability. Low-risk updates are grouped to
+# keep review light.
+#
+# Dependabot security updates are free and need no extra setup.
+#
+# Every PR is merged by hand. See SECURITY.md.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # Wait two weeks before proposing a new release, so a compromised or broken
+    # version has time to be caught upstream. Security updates skip this.
+    # 14 days is Bastion's goal for security.dependabot_cooldown.
+    cooldown:
+      default-days: 14
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      dev-minor-and-patch:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]

@@ -1,0 +1,61 @@
+name: ci
+
+# Calls Bastion ci-standard.yml (v7.2.0) on .md, .json, and .github/ changes.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
+    with:
+      paths: |
+        **/*.md
+        **/*.json
+        .github/**
+      short: |
+        python3 -I - <<'PY'
+        import json
+        import pathlib
+        import subprocess
+        import sys
+
+        files = subprocess.check_output(["git", "ls-files", "-z"], text=False).split(b"\0")
+        errors = []
+        checked = 0
+
+        for raw in files:
+            if not raw:
+                continue
+            path = pathlib.Path(raw.decode("utf-8"))
+            if not path.is_file():
+                continue
+            suffix = path.suffix.lower()
+            if suffix not in {".md", ".yml", ".yaml", ".json"}:
+                continue
+            checked += 1
+            text = path.read_text(encoding="utf-8")
+            for idx, line in enumerate(text.splitlines(), start=1):
+                if "\u2014" in line:
+                    errors.append(f"{path}:{idx}: contains em dash")
+                if "\u2013" in line:
+                    errors.append(f"{path}:{idx}: contains en dash")
+            if suffix == ".json":
+                try:
+                    json.loads(text)
+                except ValueError as exc:
+                    errors.append(f"{path}: invalid JSON: {exc}")
+
+        if errors:
+            print("\n".join(errors), file=sys.stderr)
+            sys.exit(1)
+        print(f"OK: {checked} files checked, zero em/en dashes, valid JSON (workflow YAML validated by Bastion conformance)")
+        PY
