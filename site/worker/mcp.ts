@@ -300,7 +300,7 @@ export function buildServer(data: OpenData): McpServer {
     "check_corridor_boundary",
     {
       title: "Check Aero Plateau boundary loop",
-      description: "Return the 7 named bounding roads and geography stats from cs-regions.json. Optionally pass lat and lon to test if a coordinate is inside the loop.",
+      description: "Return the named bounding roads and geography stats from cs-regions.json. Optionally pass lat and lon to test if a coordinate is inside the loop.",
       inputSchema: z.object({
         lat: z.number().min(-90).max(90).optional(),
         lon: z.number().min(-180).max(180).optional(),
