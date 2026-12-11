@@ -87,7 +87,7 @@ const notFound = (entity: string, searchTool: string) => ({
 });
 
 const INSTRUCTIONS = [
-  "Aero Plateau (aeroplateau.co) covers Colorado's High Plains aviation and aerospace corridor from DIA and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport.",
+  "Aero Plateau (aeroplateau.co) covers Colorado's High Plains aviation and aerospace corridor inside I-70, E-470, I-25, and I-225 through Buckley Space Force Base to Centennial Airport, with DIA and Colorado Air and Space Port nearby.",
   "This server is keyless, stateless, and read-only. It provides 10 tools over Aero Plateau open data under CC0 1.0 and Colorado Startups open data under CC BY 4.0.",
   "Region rank, area, cities, and 4-way counts are read dynamically from /data/cs-regions.json.",
 ].join(" ");

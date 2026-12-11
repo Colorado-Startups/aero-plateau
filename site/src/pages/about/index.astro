@@ -26,7 +26,7 @@ const region = loadAeroPlateauRegion();
     <div class="wrap">
       <h2 id="governance-title">Scope and data sync</h2>
       <p>
-        Aero Plateau spans {region.cities.join(", ")} and nearby {region.nearby.join(", ")}, covering {region.geography.areaSqMi} square miles from Denver International Airport and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport.
+        Aero Plateau spans {region.cities.join(", ")} and nearby {region.nearby.join(", ")}, covering {region.geography.areaSqMi} square miles inside I-70, E-470, I-25, and I-225 through Buckley Space Force Base to Centennial Airport, with DIA and Colorado Air and Space Port in Watkins nearby.
       </p>
       <p>
         A daily GitHub Actions workflow compares <code>data/cs-regions.json</code> against upstream <a href="https://coloradostartups.org/data/regions.json">coloradostartups.org/data/regions.json</a> so regional rank (#{region.activity.rank} of {region.activity.totalRegions}), area, cities, and 4-way counts stay aligned without manual edits.

@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/aero-plateau-512.png" alt="Aero Plateau crest" width="72">
 
-The Colorado Startups region spanning DIA and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport. Core cities: **Centennial**, **Lone Tree**, **Greenwood Village**. Nearby: **Watkins**, **Parker**, **Englewood**, **Littleton**, **Highlands Ranch**, **Castle Rock**.
+The Colorado Startups region along I-70, E-470, I-25, and I-225 through Buckley Space Force Base to Centennial Airport, with DIA and Colorado Air and Space Port in Watkins nearby. Core cities: **Centennial**, **Lone Tree**, **Greenwood Village**. Nearby: **Watkins**, **Parker**, **Englewood**, **Littleton**, **Highlands Ranch**, **Castle Rock**.
 
 [![Map of Aero Plateau](https://coloradostartups.org/maps/aero-plateau.svg)](https://coloradostartups.org/regions/aero-plateau/)
 
@@ -12,7 +12,7 @@ The Colorado Startups region spanning DIA and Colorado Air and Space Port throug
 | MCP endpoint | [aeroplateau.co/mcp](https://aeroplateau.co/mcp) |
 | Project board | [Board #25](https://github.com/orgs/Colorado-Startups/projects/25) |
 | Regional hub | [coloradostartups.org/regions/aero-plateau/](https://coloradostartups.org/regions/aero-plateau/) |
-| Footprint | 96 sq mi / 1.01x Silicon Valley |
+| Footprint | 98 sq mi / 1.03x Silicon Valley |
 | License | [CC0-1.0](LICENSE) |
 
 ```mermaid
