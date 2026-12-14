@@ -1,6 +1,6 @@
 # Support
 
-Aero Plateau (`aeroplateau.co`) is the Colorado Startups region spanning DIA and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport. Help here covers regional facts, organisations, the website, `/mcp`, and repository tooling.
+Aero Plateau (`aeroplateau.co`) is the Colorado Startups region along the 4-highway loop (I-70, E-470, I-25, and I-225) through Buckley Space Force Base to Centennial Airport, with DIA and Colorado Air and Space Port nearby. Help here covers regional facts, organisations, the website, `/mcp`, and repository tooling.
 
 ```mermaid
 flowchart LR
