@@ -1,5 +1,5 @@
 name: Tooling
-description: A checker, sync job, or workflow misbehaved.
+description: A checker or workflow misbehaved.
 title: "[tooling] "
 labels: ["tooling"]
 type: Bug
@@ -16,7 +16,6 @@ body:
       label: Which surface
       options:
         - .github/workflows/ci.yml
-        - .github/workflows/sync-cs-data.yml
         - GitHub Actions
         - Other
     validations: { required: true }

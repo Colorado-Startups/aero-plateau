@@ -1,4 +1,4 @@
-# Dependabot keeps GitHub Actions and npm packages current and opens a pull
+# Dependabot keeps GitHub Actions current and opens a pull
 # request when one has a known vulnerability. Low-risk updates are grouped to
 # keep review light.
 #

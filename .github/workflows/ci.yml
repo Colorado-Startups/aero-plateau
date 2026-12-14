@@ -1,6 +1,6 @@
 name: ci
 
-# Calls Bastion ci-standard.yml (v7.2.0) on repo, data, and site changes.
+# Calls Bastion ci-standard.yml (v7.2.0) on repo and data changes.
 on:
   pull_request:
   push:
