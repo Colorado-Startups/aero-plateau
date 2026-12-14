@@ -11,7 +11,7 @@ No bounty. Acknowledgement within seven days is the goal.
 
 ## Risks
 
-Aero Plateau (`aeroplateau.co`) is public regional documentation and a static website with a read-only `/mcp` endpoint: no user accounts, data-storing forms, or credentials in normal operation.
+Aero Plateau (`aeroplateau.co`) is public regional documentation and data (built from `Colorado-Startups/website`): no user accounts, data-storing forms, or credentials in normal operation.
 
 | Realistic risk, in order | Guard |
 | --- | --- |
@@ -34,8 +34,8 @@ Aero Plateau (`aeroplateau.co`) is public regional documentation and a static we
 | What | Policy |
 | --- | --- |
 | GitHub Actions | SHA-pinned, not tagged, so a moved tag cannot change what runs. Bastion's `ci-standard.yml` conformance step checks every workflow |
-| Dependabot | Proposes weekly `github-actions` and `npm` updates after the 14-day cooldown in `.github/dependabot.yml`, all reviewed and merged by hand |
+| Dependabot | Proposes weekly `github-actions` updates after the 14-day cooldown in `.github/dependabot.yml`, all reviewed and merged by hand |
 
 ## Secrets
 
-No repository secrets are configured. `sync-cs-data.yml` uses the scoped `GITHUB_TOKEN` (`contents: read` and `issues: write` on the `sync` job only) to compare `https://coloradostartups.org/data/regions.json` against `data/cs-regions.json` and open one deduplicated handoff issue when upstream data changes.
+No repository secrets are configured. CI runs read-only via `.github/workflows/ci.yml`.

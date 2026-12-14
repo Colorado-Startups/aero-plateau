@@ -9,6 +9,7 @@ The Colorado Startups region along I-70, E-470, I-25, and I-225 through Buckley 
 | Metric or Link | Value |
 | --- | --- |
 | Live site | [aeroplateau.co](https://aeroplateau.co) |
+| Site runtime | Built from [Colorado-Startups/website](https://github.com/Colorado-Startups/website/tree/main/sites/aero-plateau) (`@cs/region`) |
 | MCP endpoint | [aeroplateau.co/mcp](https://aeroplateau.co/mcp) |
 | Project board | [Board #25](https://github.com/orgs/Colorado-Startups/projects/25) |
 | Regional hub | [coloradostartups.org/regions/aero-plateau/](https://coloradostartups.org/regions/aero-plateau/) |
@@ -17,9 +18,9 @@ The Colorado Startups region along I-70, E-470, I-25, and I-225 through Buckley 
 
 ```mermaid
 flowchart LR
-  CS["coloradostartups.org"] --> SY["sync-cs-data.yml"]
-  SY --> AP["aeroplateau.co"]
-  SY --> MCP["/mcp"]
+  AP["Colorado-Startups/aero-plateau<br/>Doctrine &amp; data/"] --> Web["Colorado-Startups/website<br/>region/ + sites/aero-plateau/"]
+  Hubs["6 Data Hubs + D1"] --> Web
+  Web --> Live["aeroplateau.co + /mcp"]
 ```
 
 ## Contributing and Community

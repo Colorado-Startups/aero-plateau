@@ -8,7 +8,7 @@ flowchart LR
   K -- red --> C
   K -- green --> R["A maintainer reads the whole diff"]
   R --> M["Squash merge"]
-  M --> W["Workers Builds deploys aeroplateau.co"]
+  M --> W["Live site builds from Colorado-Startups/website"]
 ```
 
 Aero Plateau (`aeroplateau.co`) is open to everyone. Corrections, sources, organisations, tooling fixes and good questions all count. You do not need to be an engineer to help.
