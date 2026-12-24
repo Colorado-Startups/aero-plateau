@@ -7,7 +7,7 @@ Instructions for every coding agent in this repo. OpenCode reads this file, and 
 | What this repo is | Aero Plateau (`aeroplateau.co`), the Colorado Startups region bounded by I-70, E-470, I-25, and I-225 through Buckley Space Force Base to Centennial Airport, with DIA and Colorado Air and Space Port nearby (98 sq mi / 1.03x Silicon Valley) |
 | Core and nearby cities | Core: Centennial, Lone Tree, Greenwood Village. Nearby: Watkins, Parker, Englewood, Littleton, Highlands Ranch, Castle Rock |
 | Next work | [Board #25](https://github.com/orgs/Colorado-Startups/projects/25). Track work with `Refs #N` until the wave completes |
-| Design system | Light-only Prism palette: `#FD7276` (Red Rocks) accent on `#001970` (navy) floor |
+| Design system | Light-only Brand v5.10.0 Prism palette: `#FD7276` (Red Rocks) accent on `#001970` (navy) floor (Decision 147: Colorado Startups characters are Hero Agents powered by AI) |
 | Site & data | `aeroplateau.co` builds from `Colorado-Startups/website` (`region/`); this repo maintains `data/anchors.json`, `data/orgs.json`, and `data/region-boundary.json` |
 | Test locally | Fast checks only (under 30 seconds): dash/YAML/JSON validation before pushing |
 | Test in CI | `.github/workflows/ci.yml` calls Bastion `ci-standard.yml` (`ci / ci-ok` + `DCO`) |

@@ -1,6 +1,6 @@
 # Aero Plateau
 
-<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/aero-plateau-512.png" alt="Aero Plateau crest" width="72">
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.10.0/dist/crests/aero-plateau-512.png" alt="Aero Plateau crest" width="72">
 
 The Colorado Startups region along I-70, E-470, I-25, and I-225 through Buckley Space Force Base to Centennial Airport, with DIA and Colorado Air and Space Port in Watkins nearby. Core cities: **Centennial**, **Lone Tree**, **Greenwood Village**. Nearby: **Watkins**, **Parker**, **Englewood**, **Littleton**, **Highlands Ranch**, **Castle Rock**.
 
@@ -11,6 +11,7 @@ The Colorado Startups region along I-70, E-470, I-25, and I-225 through Buckley 
 | Live site | [aeroplateau.co](https://aeroplateau.co) |
 | Site runtime | Built from [Colorado-Startups/website](https://github.com/Colorado-Startups/website/tree/main/sites/aero-plateau) (`@cs/region`) |
 | MCP endpoint | [aeroplateau.co/mcp](https://aeroplateau.co/mcp) |
+| Brand & Hero Agents | Pinned to [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0) (Decision 147). Colorado Startups keepers and Colympus teammates on `aeroplateau.co` are Hero Agents powered by AI and run by Colorado Startups, with human review. |
 | Project board | [Board #25](https://github.com/orgs/Colorado-Startups/projects/25) |
 | Regional hub | [coloradostartups.org/regions/aero-plateau/](https://coloradostartups.org/regions/aero-plateau/) |
 | Footprint | 98 sq mi / 1.03x Silicon Valley |
